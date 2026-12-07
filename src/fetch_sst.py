@@ -9,13 +9,13 @@ def fetch_sst
     "https://www.star.nesdis.noaa.gov/pub/socd/mecb/crw/data/5km/v3.1_op/nc/v1.0/daily/sst/"
   )
 
-try:
-  reponse = requests.get(url, timeout=10)
-  response.raise_for_status()
-  data = response.json()
-except Exception as e:
-  logging.error(f"{datetime.now()}) - API Error: {e}")
-  return None
+    try:
+    reponse = requests.get(url, timeout=10)
+    response.raise_for_status()
+    data = response.json()
+  except Exception as e:
+    logging.error(f"{datetime.now()}) - API Error: {e}")
+    return None
 
 def save_to_bronze(data):
   os.makedirs("data/bronze", exist_ok=True)
